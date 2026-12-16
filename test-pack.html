@@ -342,7 +342,7 @@
       <div><span data-en="Oxygen after cycles" data-ar="الأكسجين بعد الدورات">Oxygen after cycles</span><b id="oNAfter">—</b></div>
       <div><span data-en="Nitrogen total" data-ar="إجمالي النيتروجين">Nitrogen total</span><b id="oNTot">—</b></div>
     </div>
-    <p class="src" data-en="Each cycle cuts the remaining oxygen by the ratio of the two absolute pressures, so venting to a lower pressure removes more per cycle and uses more nitrogen. The cycle count is a planning figure for the order; acceptance is the oxygen reading at the outlet." data-ar="كل دورة بتقلل الأكسجين المتبقي بنسبة الضغطين المطلقين، فالتنفيس لضغط أقل بيشيل أكتر في الدورة وياخد نيتروجين أكتر. عدد الدورات رقم تخطيطي للطلب؛ والقبول هو قراية الأكسجين عند المخرج.">Each cycle cuts the remaining oxygen by the ratio of the two absolute pressures, so venting to a lower pressure removes more per cycle and uses more nitrogen. The cycle count is a planning figure for the order; acceptance is the oxygen reading at the outlet.</p>
+    <p class="src" data-en="Each cycle cuts the remaining oxygen by the ratio of the two absolute pressures, so venting to a lower pressure removes more per cycle and uses more nitrogen. Nitrogen total = cycles x volume x (purge high abs - vent down abs) / atmospheric pressure, at standard conditions, the same basis as the water and nitrogen calculator. The cycle count is a planning figure for the order; acceptance is the oxygen reading at the outlet." data-ar="كل دورة بتقلل الأكسجين المتبقي بنسبة الضغطين المطلقين، فالتنفيس لضغط أقل بيشيل أكتر في الدورة وياخد نيتروجين أكتر. إجمالي النيتروجين = عدد الدورات × الحجم × (الضغط الأعلى مطلق − ضغط التنفيس مطلق) ÷ الضغط الجوي، عند الظروف القياسية. عدد الدورات رقم تخطيطي للطلب؛ والقبول هو قراية الأكسجين عند المخرج.">Each cycle cuts the remaining oxygen by the ratio of the two absolute pressures, so venting to a lower pressure removes more per cycle and uses more nitrogen. The cycle count is a planning figure for the order; acceptance is the oxygen reading at the outlet.</p>
   </section>
 
   <section class="card" id="warnCard">
@@ -653,7 +653,7 @@
     put($('oNCycles'), isFinite(cyc) ? cyc : '—');
     put($('oNRatio'), isFinite(nratio) ? fmt(nratio,3) : '—');
     put($('oNAfter'), isFinite(cyc) ? fmt(o2i*Math.pow(nratio,cyc),2)+' %' : '—');
-    var ntot = (isFinite(nv)&&isFinite(ph)&&isFinite(cyc)) ? nv*ph*cyc*((isFinite(sup)&&sup>0)?sup:1) : NaN;
+    var ntot = (isFinite(nv)&&isFinite(ph)&&isFinite(pl)&&isFinite(cyc)) ? cyc*nv*(ph-pl)/1.013*((isFinite(sup)&&sup>0)?sup:1) : NaN;
     put($('oNTot'), isFinite(ntot) ? showVol(ntot) : '—');
 
     /* stages */
