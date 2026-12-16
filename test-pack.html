@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydrostatic Test Pack calculator | NPT Zero</title>
+<meta name="description" content="Free hydrostatic test pack: temperature-corrected test pressure, weakest-element check across pipe sections, static head, flange and blind ratings, gauge register, nitrogen purge cycles and a printable test log. Metric and imperial, English and Arabic.">
+<link rel="canonical" href="https://abduslamkheir.github.io/nptzero/test-pack.html">
+<meta name="author" content="Abdalslam Aboalkheir">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NPT Zero">
+<meta property="og:title" content="Hydrostatic Test Pack: test pressure, weakest element, ratings and nitrogen purge">
+<meta property="og:description" content="Temperature-corrected test pressure, weakest-element check, static head, flange and blind ratings, gauge register, purge cycles and a printable test log. Metric and imperial, English and Arabic.">
+<meta property="og:url" content="https://abduslamkheir.github.io/nptzero/test-pack.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@abdalslamsite">
+<meta name="twitter:title" content="Hydrostatic Test Pack: test pressure and nitrogen purge calculator">
+<meta name="twitter:description" content="Test pressure basis, weakest element, static head, ratings, gauges, purge cycles and a printable test log.">
+<meta name="theme-color" content="#1f2933">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "@id":"https://abduslamkheir.github.io/nptzero/test-pack.html#app",
+      "name":"Hydrostatic Test Pack",
+      "alternateName":"حزمة اختبار الهيدروستاتيك",
+      "url":"https://abduslamkheir.github.io/nptzero/test-pack.html",
+      "applicationCategory":"EngineeringApplication",
+      "applicationSubCategory":"Pipeline and process piping pressure testing",
+      "operatingSystem":"Any web browser",
+      "browserRequirements":"Requires JavaScript",
+      "inLanguage":["en","ar"],
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "featureList":[
+        "Test pressure by factor and by temperature correction, with the governing value",
+        "Weakest-element check across several pipe sections",
+        "Static head correction at the high and low points",
+        "Flange and test blind rating check",
+        "Gauge register with range, accuracy class and calibration dates",
+        "Nitrogen pressure-cycle purge calculator to an oxygen target",
+        "Printable test log with stages, witnesses and signature fields",
+        "Metric and imperial units, English and Arabic interface"
+      ],
+      "author":{"@type":"Person","@id":"https://abdalslam-aboalkheir.netlify.app/#person","name":"Abdalslam Aboalkheir","url":"https://abdalslam-aboalkheir.netlify.app/"},
+      "isPartOf":{"@type":"WebSite","url":"https://abdalslam-aboalkheir.netlify.app/","name":"Abdalslam Aboalkheir"}
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://abdalslam-aboalkheir.netlify.app/"},
+        {"@type":"ListItem","position":2,"name":"Hydrostatic Test Pack","item":"https://abduslamkheir.github.io/nptzero/test-pack.html"}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBYmRhbHNsYW0gQWJvYWxraGVpciI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iOCIgZmlsbD0iIzBmMjIzMyIvPgogIDxwYXRoIGQ9Ik0xMCA0OCBMMjYgMTYgaDYgTDQ4IDQ4IGgtNyBsLTMuMi03LjQgSDIwLjIgTDE3IDQ4IFogTTIyLjQgMzQuNiBoMTEuMiBMMjggMjEuNiBaIiBmaWxsPSIjYjk4ZjNjIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjUyIiB3aWR0aD0iNDQiIGhlaWdodD0iMyIgZmlsbD0iI2I5OGYzYyIgb3BhY2l0eT0iMC41NSIvPgo8L3N2Zz4=">
+<style>
+  :root{
+    --steel:#1f2933; --steel2:#3e4c59; --line:#d5dbe1; --paper:#fff; --bg:#f4f6f8;
+    --yellow:#f5b301; --green:#1f7a4d; --red:#b3261e; --blue:#1b5e8c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--steel);font:14.5px/1.5 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:22px 18px 60px}
+  header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:4px solid var(--steel);padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap}
+  h1{font-size:21px;margin:0 0 4px}
+  .sub{color:var(--steel2);font-size:12.5px}
+  .ctrls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .badge{background:var(--yellow);color:#2b2000;font-size:10.5px;letter-spacing:1.4px;padding:5px 9px;border-radius:3px;font-weight:700}
+  .badge.dev{background:var(--steel);color:#fff}
+  button{font:inherit;padding:7px 12px;border-radius:4px;border:1px solid var(--steel);background:var(--steel);color:#fff;cursor:pointer}
+  button.ghost{background:#fff;color:var(--steel)}
+  button.small{padding:4px 9px;font-size:12.5px}
+  button:hover{opacity:.9}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-bottom:16px}
+  .card h2{font-size:13px;margin:0 0 12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--steel2);border-bottom:1px solid var(--line);padding-bottom:8px}
+  .card h2 .hint{float:right;text-transform:none;letter-spacing:0;font-size:11.5px;color:#7a8794;font-weight:400}
+  label{display:block;font-size:11px;letter-spacing:.3px;text-transform:uppercase;color:var(--steel2);margin:9px 0 3px;font-weight:600}
+  input,select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:4px;font:inherit;background:#fff;color:var(--steel)}
+  input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px}
+  input[readonly]{background:#f7f9fa;color:var(--steel2)}
+  .row{display:grid;gap:10px}
+  .r2{grid-template-columns:1fr 1fr}
+  .r3{grid-template-columns:1fr 1fr 1fr}
+  .r4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:820px){.r3,.r4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.r2,.r3,.r4{grid-template-columns:1fr}}
+  .out{background:#eef3f7;border-left:4px solid var(--blue);padding:10px 12px;border-radius:0 4px 4px 0;margin-top:12px}
+  .out div{display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-variant-numeric:tabular-nums;font-size:13.5px}
+  .out b{font-size:14.5px}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  @media(max-width:820px){.kpi{grid-template-columns:1fr 1fr}}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+  .kpi span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--steel2);font-weight:600}
+  .kpi b{font-size:15px;font-variant-numeric:tabular-nums}
+  .kpi b small{font-size:10.5px;font-weight:600;color:var(--steel2)}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:middle}
+  th{background:#eef3f7;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--steel2)}
+  td input,td select{padding:4px 6px;font-size:12.5px}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #secBody select{min-width:116px}
+  .note{font-size:12px;color:var(--steel2);margin-top:9px;line-height:1.45}
+  .src{font-size:11px;color:#6b7785;margin-top:6px;line-height:1.4;border-left:3px solid var(--line);padding-left:8px}
+  .ok{color:var(--green);font-weight:600}
+  .warn{color:var(--red);font-weight:600}
+  .notice{background:#fff8e6;border:1px solid #e8d9b0;border-left:4px solid var(--yellow);border-radius:0 5px 5px 0;padding:10px 13px;margin:0 0 14px;font-size:12.5px;color:var(--steel2);line-height:1.5}
+  ul.wl{margin:0;padding-left:18px}
+  ul.wl li{margin:0 0 6px;font-size:13px}
+  ul.wl li.bad::marker{color:var(--red)}
+  ul.wl li.good::marker{color:var(--green)}
+  .foot{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:var(--steel2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .sig{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .sig div{border-bottom:1px solid #9aa7b3;height:26px}
+  .sig label{margin:2px 0 0;text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
+  .pill{display:inline-block;background:#eef3f7;border:1px solid var(--line);border-radius:10px;padding:1px 8px;font-size:11px;color:var(--steel2)}
+  .hidden{display:none!important}
+
+  .sitebar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+  .sitebar-in{max-width:1060px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .sitebar-brand{text-decoration:none;color:var(--steel);font-weight:700;font-size:14px;line-height:1.2}
+  .sitebar-brand span{display:block;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#6b7785;font-weight:600}
+  .sitebar-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+  .sitebar-nav a{color:var(--steel2);text-decoration:none;border-bottom:2px solid transparent;padding:2px 0}
+  .sitebar-nav a:hover,.sitebar-nav a[aria-current="page"]{color:var(--steel);border-bottom-color:var(--yellow)}
+  @media(max-width:560px){.sitebar-nav{gap:10px;font-size:12px}.sitebar-brand span{display:none}}
+  @media print{.sitebar{display:none!important}}
+  @media print{
+    @page{size:A4 portrait;margin:11mm 9mm}
+    body{background:#fff;font-size:9.5px}
+    .wrap{max-width:none;padding:0}
+    header.top{padding-bottom:5px;margin-bottom:7px;border-bottom-width:3px}
+    h1{font-size:14px}.sub{font-size:8.5px}
+    .ctrls,.badge,.actions,.hint,button{display:none!important}
+    body>*:not(.wrap){display:none!important}
+    .card{border:1px solid #999;break-inside:avoid;padding:6px 8px;margin-bottom:6px}
+    .card h2{font-size:8.5px;margin-bottom:5px;padding-bottom:3px}
+    label{font-size:7.5px;margin:4px 0 1px}
+    input,select{padding:2px 4px;font-size:8.5px;border-color:#bbb}
+    .kpi{gap:4px;margin-top:5px}.kpi div{padding:4px 5px}.kpi span{font-size:7px}.kpi b{font-size:10px}
+    .out{padding:5px 7px;margin-top:5px}.out div{font-size:8.5px;padding:1px 0}.out b{font-size:9.5px}
+    table{margin-top:3px;font-size:8px}th,td{padding:2px 3px}th{font-size:7px}
+    td input,td select{padding:1px 3px;font-size:8px}
+    #secBody select{min-width:0}
+    .note,.src,.notice{font-size:7.5px;line-height:1.35}
+    .r2{grid-template-columns:1fr 1fr}
+    .r3{grid-template-columns:repeat(3,1fr)}
+    .r4{grid-template-columns:repeat(4,1fr)}
+    .kpi{grid-template-columns:repeat(4,1fr)}
+    .card{padding:5px 7px;margin-bottom:5px}
+    .sig{margin-top:6px}
+    .foot{font-size:7.5px;margin-top:6px;padding-top:5px}
+    .pagebreak{break-before:page}
+  }
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <div class="sitebar-in">
+    <a class="sitebar-brand" href="./">NPT Zero<span>Field calculators</span></a>
+    <nav class="sitebar-nav" aria-label="Main">
+      <a aria-current='page' href='test-pack.html'>Test Pack</a>
+      <a href="./#what">What it does</a>
+      <a href="./#how">How it is built</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 data-en="Hydrostatic Test Pack" data-ar="حزمة اختبار الهيدروستاتيك">Hydrostatic Test Pack</h1>
+      <div class="sub" data-en="Test pressure basis, weakest element, static head, ratings, gauges and test record" data-ar="أساس ضغط الاختبار، أضعف عنصر، فرق المناسيب، تصنيفات الفلنجات، أجهزة القياس، وسجل الاختبار">Test pressure basis, weakest element, static head, ratings, gauges and test record</div>
+    </div>
+    <div class="ctrls">
+      <button class="ghost" id="langBtn">العربية</button>
+      <button class="ghost" id="unitBtn">Imperial (psi / in / gal)</button>
+    </div>
+  </header>
+
+  <p class="notice" data-en="This page is a calculation aid and a record template, not an approved test or purge procedure. The approved test plan and the governing code and specification govern." data-ar="الصفحة دي أداة حساب ونموذج لتسجيل، مش إجراء اختبار أو تطهير معتمد. خطة الاختبار المعتمدة والكود الحاكم والمواصفات هي اللي تحكم.">This page is a calculation aid and a record template, not an approved test or purge procedure. The approved test plan and the governing code and specification govern.</p>
+
+  <section class="card">
+    <h2 data-en="Project record" data-ar="بيانات المشروع">Project record</h2>
+    <div class="row r3">
+      <div><label data-en="Project / client" data-ar="المشروع / العميل">Project / client</label><input id="fProject" placeholder="—"></div>
+      <div><label data-en="Line or system ID" data-ar="رقم الخط أو النظام">Line or system ID</label><input id="fLine" placeholder="—"></div>
+      <div><label data-en="Governing code and edition" data-ar="الكود الحاكم وإصداره">Governing code and edition</label><input id="fCode" placeholder="e.g. ASME B31.3-2022" data-en-ph="e.g. ASME B31.3-2022" data-ar-ph="مثال: ASME B31.3-2022"></div>
+    </div>
+    <div class="row r3">
+      <div><label data-en="Test date" data-ar="تاريخ الاختبار">Test date</label><input id="fDate" type="date"></div>
+      <div><label data-en="Test engineer" data-ar="مهندس الاختبار">Test engineer</label><input id="fTech" placeholder="—"></div>
+      <div><label data-en="Witness / client representative" data-ar="الشاهد / ممثل العميل">Witness / client representative</label><input id="fWitness" placeholder="—"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-en="1. Test pressure basis" data-ar="١. أساس ضغط الاختبار">1. Test pressure basis</h2>
+    <div class="row r4">
+      <div><label><span data-en="Design pressure" data-ar="ضغط التصميم">Design pressure</span> (<span class="u" data-u="pressure">barg</span>)</label><input id="pDesign" type="number" step="0.1" value="60" data-unit="pressure"></div>
+      <div><label data-en="Test factor" data-ar="معامل الاختبار">Test factor</label>
+        <select id="pFactor">
+          <option value="1.5" selected data-en="1.50 (process piping)" data-ar="1.50 (مواسير العمليات)">1.50 (process piping)</option>
+          <option value="1.25" data-en="1.25 (pipeline)" data-ar="1.25 (خط الأنابيب)">1.25 (pipeline)</option>
+          <option value="1.4" data-en="1.40" data-ar="1.40">1.40</option>
+          <option value="1.1" data-en="1.10" data-ar="1.10">1.10</option>
+          <option value="custom" data-en="Custom" data-ar="مخصص">Custom</option>
+        </select>
+      </div>
+      <div id="customFactorWrap" class="hidden"><label data-en="Custom factor" data-ar="معامل مخصص">Custom factor</label><input id="pFactorCustom" type="number" step="0.01" value="1.5"></div>
+      <div><label><span data-en="Design temperature" data-ar="حرارة التصميم">Design temperature</span> (<span class="u" data-u="temp">°C</span>)</label><input id="tDesign" type="number" step="1" value="80" data-unit="temp"></div>
+    </div>
+    <div class="row r4">
+      <div><label><span data-en="Test temperature" data-ar="حرارة الاختبار">Test temperature</span> (<span class="u" data-u="temp">°C</span>)</label><input id="tTest" type="number" step="1" value="20" data-unit="temp"></div>
+      <div><label><span data-en="Allowable stress at design temp" data-ar="الإجهاد المسموح عند حرارة التصميم">Allowable stress at design temp</span> (<span class="u" data-u="stress">MPa</span>)</label><input id="sDesign" type="number" step="0.1" value="138" data-unit="stress"></div>
+      <div><label><span data-en="Allowable stress at test temp" data-ar="الإجهاد المسموح عند حرارة الاختبار">Allowable stress at test temp</span> (<span class="u" data-u="stress">MPa</span>)</label><input id="sTest" type="number" step="0.1" value="138" data-unit="stress"></div>
+      <div><label data-en="Fill margin (%)" data-ar="هامش الملء (%)">Fill margin (%)</label><input id="pMargin" type="number" step="1" value="5"></div>
+    </div>
+    <div class="kpi">
+      <div><span data-en="Factor method" data-ar="طريقة المعامل">Factor method</span><b id="oPtFactor">—</b></div>
+      <div><span data-en="Temperature corrected" data-ar="بعد تصحيح الحرارة">Temperature corrected</span><b id="oPtTemp">—</b></div>
+      <div><span data-en="Governing test pressure" data-ar="ضغط الاختبار الحاكم">Governing test pressure</span><b id="oPtGov">—</b></div>
+      <div><span data-en="Stress ratio St/S" data-ar="نسبة الإجهاد St/S">Stress ratio St/S</span><b id="oRatio">—</b></div>
+    </div>
+    <p class="src" data-en="Method: factor method = factor × design pressure. Temperature-corrected = factor × design pressure × (allowable stress at test temperature / allowable stress at design temperature), which is the form ASME B31.3 uses for hydrostatic testing. Allowable stress values come from the code tables of the edition you are working to and must be entered above; the 138 MPa shown is a placeholder for this worked example, not a code value." data-ar="الطريقة: طريقة المعامل = المعامل × ضغط التصميم. بعد تصحيح الحرارة = المعامل × ضغط التصميم × (الإجهاد المسموح عند حرارة الاختبار / الإمساك المسموح عند حرارة التصميم)، وده الشكل اللي ASME B31.3 بيستخدمه في اختبار الهيدروستاتيك. قيم الإجهاد المسموح بتيجي من جداول الكود في الإصدار اللي بتشتغل بيه ولازم تتكتب فوق؛ والـ138 ميجا اللي ظاهرة مجرد قيمة مؤقتة للمثال، مش قيمة من الكود.">Method: factor method = factor × design pressure. Temperature-corrected = factor × design pressure × (allowable stress at test temperature / allowable stress at design temperature), which is the form ASME B31.3 uses for hydrostatic testing. Allowable stress values come from the code tables of the edition you are working to and must be entered above; the 138 MPa shown is a placeholder for this worked example, not a code value.</p>
+    <p class="note" id="oPtNote"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-en="2. Pipe sections — the weakest element governs" data-ar="٢. أجزاء الخط — أضعف عنصر هو الحاكم">2. Pipe sections — the weakest element governs</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th data-en="Section" data-ar="الجزء">Section</th>
+          <th><span data-en="Outside dia" data-ar="القطر الخارجي">Outside dia</span> (<span class="u" data-u="len_mm">mm</span>)</th>
+          <th><span data-en="Wall" data-ar="السمك">Wall</span> (<span class="u" data-u="len_mm">mm</span>)</th>
+          <th data-en="Grade" data-ar="الدرجة">Grade</th>
+          <th>SMYS (<span class="u" data-u="stress">MPa</span>)</th>
+          <th><span data-en="Length" data-ar="الطول">Length</span> (<span class="u" data-u="len_m">m</span>)</th>
+          <th><span data-en="Hoop at governing Pt" data-ar="إجهاد الجدار عند الضغط الحاكم">Hoop at governing Pt</span> (<span class="u" data-u="stress">MPa</span>)</th>
+          <th data-en="% SMYS" data-ar="٪ من SMYS">% SMYS</th>
+          <th></th>
+        </tr></thead>
+        <tbody id="secBody"></tbody>
+      </table>
+    </div>
+    <div class="ctrls actions" style="margin-top:10px"><button class="ghost small" id="addSec" data-en="Add section" data-ar="أضف جزء">Add section</button></div>
+    <div class="kpi">
+      <div><span data-en="Governing section" data-ar="الجزء الحاكم">Governing section</span><b id="oSecGov">—</b></div>
+      <div><span data-en="Highest % SMYS" data-ar="أعلى نسبة من SMYS">Highest % SMYS</span><b id="oSecPct">—</b></div>
+      <div><span data-en="Water volume (theoretical)" data-ar="حجم المياه (نظري)">Water volume (theoretical)</span><b id="oVol">—</b></div>
+      <div><span data-en="Water to order" data-ar="المياه المطلوبة">Water to order</span><b id="oVolM">—</b></div>
+    </div>
+    <p class="src" data-en="Hoop stress = test pressure × outside diameter / (2 × wall), the code convention. The section with the highest percentage of SMYS sets the limit for the whole test boundary, and the water volume is the sum of the internal volume of every section." data-ar="إجهاد الجدار = ضغط الاختبار × القطر الخارجي / (٢ × السمك)، وده اصطلاح الكود. الجزء اللي نسبته من SMYS هي الأعلى هو اللي يحدد حد الاختبار كله، وحجم المياه هو مجموع الحجم الداخلي لكل الأجزاء.">Hoop stress = test pressure × outside diameter / (2 × wall), the code convention. The section with the highest percentage of SMYS sets the limit for the whole test boundary, and the water volume is the sum of the internal volume of every section.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-en="3. Static head" data-ar="٣. فرق المناسيب">3. Static head</h2>
+    <div class="row r4">
+      <div><label><span data-en="Gauge elevation" data-ar="منسوب جهاز القياس">Gauge elevation</span> (<span class="u" data-u="elev">m</span>)</label><input id="hGauge" type="number" step="0.1" value="0" data-unit="elev"></div>
+      <div><label><span data-en="High point elevation" data-ar="منسوب أعلى نقطة">High point elevation</span> (<span class="u" data-u="elev">m</span>)</label><input id="hHigh" type="number" step="0.1" value="12" data-unit="elev"></div>
+      <div><label><span data-en="Low point elevation" data-ar="منسوب أقل نقطة">Low point elevation</span> (<span class="u" data-u="elev">m</span>)</label><input id="hLow" type="number" step="0.1" value="-3" data-unit="elev"></div>
+      <div><label><span data-en="Water density" data-ar="كثافة المياه">Water density</span> (<span class="u" data-u="density">kg/m³</span>)</label><input id="rho" type="number" step="1" value="1000" data-unit="density"></div>
+    </div>
+    <div class="kpi">
+      <div><span data-en="Pressure at high point" data-ar="الضغط عند أعلى نقطة">Pressure at high point</span><b id="oPHigh">—</b></div>
+      <div><span data-en="Pressure at low point" data-ar="الضغط عند أقل نقطة">Pressure at low point</span><b id="oPLow">—</b></div>
+      <div><span id="lblHead" data-en="Head per metre" data-ar="الضغط لكل متر">Head per metre</span><b id="oHeadM">—</b></div>
+      <div><span data-en="Gauge reads, low point sees" data-ar="الجهاز يقرأ، أقل نقطة تشوف">Gauge reads, low point sees</span><b id="oHeadDelta">—</b></div>
+    </div>
+    <p class="src" data-en="Pressure at any point = gauge pressure + (gauge elevation − point elevation) × water density × g. The high point sees the lowest pressure in the system, which is where filling and air removal are decided; the low point sees the highest, which is the number to compare against pipe, flange and blind limits." data-ar="الضغط عند أي نقطة = ضغط الجهاز + (منسوب الجهاز − منسوب النقطة) × كثافة المياه × الجاذبية. أعلى نقطة بتشوف أقل ضغط في النظام، وهي اللي تحدد الملء وطرد الهوا؛ وأقل نقطة بتشوف أعلى ضغط، وهو الرقم اللي تقارنه بحدود المواسير والفلنجات والفلنجات العمياء.">Pressure at any point = gauge pressure + (gauge elevation − point elevation) × water density × g. The high point sees the lowest pressure in the system, which is where filling and air removal are decided; the low point sees the highest, which is the number to compare against pipe, flange and blind limits.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-en="4. Flange and blind rating" data-ar="٤. تصنيف الفلنجة والفلنجة العمياء">4. Flange and blind rating</h2>
+    <div class="row r4">
+      <div><label data-en="Flange class / description" data-ar="تصنيف الفلنجة / الوصف">Flange class / description</label><input id="fClass" placeholder="e.g. ASME B16.5 Cl. 300" data-en-ph="e.g. ASME B16.5 Cl. 300" data-ar-ph="مثال: ASME B16.5 Cl. 300"></div>
+      <div><label><span data-en="Flange rating at test temp" data-ar="تصنيف الفلنجة عند حرارة الاختبار">Flange rating at test temp</span> (<span class="u" data-u="pressure">barg</span>)</label><input id="fRating" type="number" step="0.1" value="102.4" data-unit="pressure"></div>
+      <div><label><span data-en="Test blind rating at test temp" data-ar="تصنيف الفلنجة العمياء عند حرارة الاختبار">Test blind rating at test temp</span> (<span class="u" data-u="pressure">barg</span>)</label><input id="bRating" type="number" step="0.1" value="150" data-unit="pressure"></div>
+      <div><label data-en="Blind installed at" data-ar="مكان تركيب الفلنجة العمياء">Blind installed at</label>
+        <select id="blindLoc">
+          <option value="gauge" selected data-en="Gauge elevation" data-ar="منسوب الجهاز">Gauge elevation</option>
+          <option value="low" data-en="Low point" data-ar="أقل نقطة">Low point</option>
+          <option value="high" data-en="High point" data-ar="أعلى نقطة">High point</option>
+        </select>
+      </div>
+    </div>
+    <div class="out">
+      <div><span data-en="Pressure at the lowest flange (worst case)" data-ar="الضغط عند أقل فلنجة (أسوأ حالة)">Pressure at the lowest flange (worst case)</span><b id="oFlangeP">—</b></div>
+      <div><span data-en="Flange check" data-ar="فحص الفلنجة">Flange check</span><b id="oFlange">—</b></div>
+      <div><span data-en="Blind check" data-ar="فحص الفلنجة العمياء">Blind check</span><b id="oBlind">—</b></div>
+    </div>
+    <p class="src" data-en="Ratings are entered from the tables you are working to (for example ASME B16.5 for flanges, at the test temperature), not looked up here. This section only compares them with the pressure that will actually be at that point, including static head." data-ar="التصنيفات بتتكتب من الجداول اللي بتشتغل بيها (مثلاً ASME B16.5 للفلنجات، عند حرارة الاختبار)، ومش بتتجاب من هنا. الجزء ده بس بيقارنها بالضغط اللي هيكون فعلاً عند النقطة دي، بما فيه فرق المناسيب.">Ratings are entered from the tables you are working to (for example ASME B16.5 for flanges, at the test temperature), not looked up here. This section only compares them with the pressure that will actually be at that point, including static head.</p>
+  </section>
+
+  <section class="card pagebreak">
+    <h2 data-en="5. Pressure gauges" data-ar="٥. أجهزة قياس الضغط">5. Pressure gauges</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th data-en="Gauge ID" data-ar="رقم الجهاز">Gauge ID</th>
+          <th><span data-en="Range" data-ar="النطاق">Range</span> (<span class="u" data-u="pressure">barg</span>)</th>
+          <th data-en="Accuracy class (%)" data-ar="فئة الدقة (%)">Accuracy class (%)</th>
+          <th data-en="Calibration date" data-ar="تاريخ المعايرة">Calibration date</th>
+          <th data-en="Calibration expiry" data-ar="انتهاء المعايرة">Calibration expiry</th>
+          <th data-en="± error at full scale" data-ar="± الخطأ عند النطاق الكامل">± error at full scale</th>
+          <th data-en="Position" data-ar="الموقع">Position</th>
+          <th></th>
+        </tr></thead>
+        <tbody id="gauBody"></tbody>
+      </table>
+    </div>
+    <div class="ctrls actions" style="margin-top:10px">
+      <button class="ghost small" id="addGau" data-en="Add gauge" data-ar="أضف جهاز">Add gauge</button>
+      <label style="margin:0;text-transform:none;letter-spacing:0;font-size:12.5px;display:flex;align-items:center;gap:6px;flex:none;white-space:nowrap">
+        <input type="checkbox" id="recorder" style="width:auto"> <span data-en="Chart recorder used" data-ar="يستخدم مسجل رسم">Chart recorder used</span>
+      </label>
+      <input id="recorderId" placeholder="Recorder ID / serial" style="max-width:220px" data-en-ph="Recorder ID / serial" data-ar-ph="رقم المسجل">
+    </div>
+    <p class="src" data-en="Checks: the gauge range should put the test pressure in the working part of the scale (25 to 75 percent of range is the usual practice, and it is a practice, not a code clause); calibration must be valid on the test date; the error column is range × class, which is what the gauge can be out by at the reading you take." data-ar="الفحوصات: نطاق الجهاز لازم يخلي ضغط الاختبار في الجزء العملي من المقياس (٢٥ إلى ٧٥٪ من النطاق ممارسة شائعة، وهي ممارسة مش بند في الكود)؛ المعايرة لازم تكون سارية في تاريخ الاختبار؛ عمود الخطأ هو النطاق × الفئة، وده أقصى انحراف ممكن للجهاز عند القراية.">Checks: the gauge range should put the test pressure in the working part of the scale (25 to 75 percent of range is the usual practice, and it is a practice, not a code clause); calibration must be valid on the test date; the error column is range × class, which is what the gauge can be out by at the reading you take.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-en="6. Nitrogen purge" data-ar="٦. التطهير بالنيتروجين">6. Nitrogen purge<span class="hint" data-en="pressure-cycle purging to an oxygen target" data-ar="تطهير بدورات الضغط لحد هدف أكسجين">pressure-cycle purging to an oxygen target</span></h2>
+    <div class="row r4">
+      <div><label><span data-en="System volume" data-ar="حجم النظام">System volume</span> (<span class="u" data-u="volume">m³</span>)</label><input id="nVol" type="number" step="0.1" value="12" data-unit="volume"></div>
+      <div><label><span data-en="Start oxygen" data-ar="الأكسجين الابتدائي">Start oxygen</span> (%)</label><input id="nO2i" type="number" step="0.1" value="21"></div>
+      <div><label><span data-en="Target oxygen" data-ar="الأكسجين المستهدف">Target oxygen</span> (%)</label><input id="nO2t" type="number" step="0.1" value="1"></div>
+      <div><label><span data-en="Purge high pressure" data-ar="ضغط التطهير الأعلى">Purge high pressure</span> (<span class="u" data-u="pressure">barg</span>)</label><input id="nPh" type="number" step="0.1" value="5" data-unit="pressure"></div>
+    </div>
+    <div class="row r4">
+      <div><label><span data-en="Vent down to" data-ar="التنفيس إلى">Vent down to</span> (<span class="u" data-u="pressure">barg</span>)</label><input id="nPl" type="number" step="0.1" value="0.2" data-unit="pressure"></div>
+      <div><label data-en="Nitrogen per unit volume at supply" data-ar="نيتروجين لكل وحدة حجم عند التوريد">Nitrogen per unit volume at supply</label><input id="nSupply" type="number" step="0.1" value="1"></div>
+    </div>
+    <div class="kpi">
+      <div><span data-en="Cycles needed" data-ar="عدد الدورات المطلوبة">Cycles needed</span><b id="oNCycles">—</b></div>
+      <div><span data-en="Pressure ratio" data-ar="نسبة الضغط">Pressure ratio</span><b id="oNRatio">—</b></div>
+      <div><span data-en="Oxygen after cycles" data-ar="الأكسجين بعد الدورات">Oxygen after cycles</span><b id="oNAfter">—</b></div>
+      <div><span data-en="Nitrogen total" data-ar="إجمالي النيتروجين">Nitrogen total</span><b id="oNTot">—</b></div>
+    </div>
+    <p class="src" data-en="Each cycle cuts the remaining oxygen by the ratio of the two absolute pressures, so venting to a lower pressure removes more per cycle and uses more nitrogen. The cycle count is a planning figure for the order; acceptance is the oxygen reading at the outlet." data-ar="كل دورة بتقلل الأكسجين المتبقي بنسبة الضغطين المطلقين، فالتنفيس لضغط أقل بيشيل أكتر في الدورة وياخد نيتروجين أكتر. عدد الدورات رقم تخطيطي للطلب؛ والقبول هو قراية الأكسجين عند المخرج.">Each cycle cuts the remaining oxygen by the ratio of the two absolute pressures, so venting to a lower pressure removes more per cycle and uses more nitrogen. The cycle count is a planning figure for the order; acceptance is the oxygen reading at the outlet.</p>
+  </section>
+
+  <section class="card" id="warnCard">
+    <h2 data-en="7. Checks" data-ar="٧. الفحوصات">7. Checks</h2>
+    <ul class="wl" id="warnList"></ul>
+  </section>
+
+  <section class="card">
+    <h2 data-en="8. Test log" data-ar="٨. سجل الاختبار">8. Test log</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th data-en="Stage" data-ar="المرحلة">Stage</th>
+          <th data-en="Target pressure" data-ar="الضغط المستهدف">Target pressure</th>
+          <th data-en="Time" data-ar="الوقت">Time</th>
+          <th data-en="Gauge ID" data-ar="رقم الجهاز">Gauge ID</th>
+          <th data-en="Pressure read" data-ar="الضغط المقروء">Pressure read</th>
+          <th><span data-en="Water temp" data-ar="حرارة المياه">Water temp</span> (<span class="u" data-u="temp">°C</span>)</th>
+          <th><span data-en="Ambient temp" data-ar="حرارة الجو">Ambient temp</span> (<span class="u" data-u="temp">°C</span>)</th>
+          <th data-en="Note" data-ar="ملاحظة">Note</th>
+          <th data-en="Witness" data-ar="الشاهد">Witness</th>
+        </tr></thead>
+        <tbody id="stageBody"></tbody>
+      </table>
+    </div>
+    <div class="ctrls actions" style="margin-top:10px">
+      <button class="ghost small" id="addLog" data-en="Add reading row" data-ar="أضف صف قراءة">Add reading row</button>
+      <button class="small" id="printBtn" data-en="Print / save as PDF" data-ar="طباعة / حفظ PDF">Print / save as PDF</button>
+    </div>
+    <div class="sig">
+      <div><label data-en="Test engineer signature" data-ar="توقيع مهندس الاختبار">Test engineer signature</label></div>
+      <div><label data-en="Witness signature and date" data-ar="توقيع الشاهد والتاريخ">Witness signature and date</label></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span data-en="Calculations only — code compliance stays with the governing specification." data-ar="حسابات فقط — مطابقة الكود مسؤولية المواصفة الحاكمة.">Calculations only — code compliance stays with the governing specification.</span>
+    <span>PPS Field Tools</span>
+  </div>
+</div>
+</body>
+</html>
+<script>
+(function(){
+  var LANG = 'en', SYS = 'metric';
+  var $ = function(id){ return document.getElementById(id); };
+
+  var UNITS = {
+    metric:{pressure:'barg',len_mm:'mm',len_m:'m',elev:'m',stress:'MPa',density:'kg/m³',temp:'°C',volume:'m³'},
+    imperial:{pressure:'psig',len_mm:'in',len_m:'ft',elev:'ft',stress:'ksi',density:'lb/ft³',temp:'°F',volume:'US gal'}
+  };
+  var CONV = {
+    pressure:{to:function(v){return v*14.5037738;}, from:function(v){return v/14.5037738;}},
+    len_mm:{to:function(v){return v/25.4;}, from:function(v){return v*25.4;}},
+    len_m:{to:function(v){return v/0.3048;}, from:function(v){return v*0.3048;}},
+    elev:{to:function(v){return v/0.3048;}, from:function(v){return v*0.3048;}},
+    stress:{to:function(v){return v/6.894757;}, from:function(v){return v*6.894757;}},
+    density:{to:function(v){return v/16.018463;}, from:function(v){return v*16.018463;}},
+    temp:{to:function(v){return v*9/5+32;}, from:function(v){return (v-32)*5/9;}},
+    volume:{to:function(v){return v*264.172052;}, from:function(v){return v/264.172052;}}
+  };
+  var DP = {pressure:2, len_mm:3, len_m:3, elev:3, stress:2, density:1, temp:1, volume:1};
+  var GAL = 264.172052; // m3 -> US gal
+
+  function fmt(v,d){ return isFinite(v) ? v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}) : '—'; }
+  function u(k){ return UNITS[SYS][k]; }
+  function readU(el){ // canonical metric value of an input
+    var v = parseFloat(el.value);
+    if(!isFinite(v)) return NaN;
+    var k = el.getAttribute('data-unit');
+    return (SYS==='imperial' && CONV[k]) ? CONV[k].from(v) : v;
+  }
+  function showP(bar){ return SYS==='metric' ? fmt(bar,1)+' barg' : fmt(bar*14.5037738,1)+' psig'; }
+  function showS(mpa){ return SYS==='metric' ? fmt(mpa,1)+' MPa' : fmt(mpa/6.894757,2)+' ksi'; }
+  function showVol(m3){ return SYS==='metric' ? fmt(m3,1)+' m³' : fmt(m3*GAL,0)+' US gal'; }
+  function showLen(m){ return SYS==='metric' ? fmt(m,2)+' m' : fmt(m/0.3048,2)+' ft'; }
+  /* write a value+unit string so it keeps number-then-unit order in RTL */
+  function put(el, s){ el.innerHTML = '<bdi dir="ltr">' + String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</bdi>'; }
+
+  /* ---------------- language ---------------- */
+  function setLang(l){
+    LANG = l;
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      el.textContent = (l==='ar') ? (el.getAttribute('data-ar')||el.getAttribute('data-en')) : el.getAttribute('data-en');
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(function(el){
+      el.setAttribute('placeholder', (l==='ar') ? el.getAttribute('data-ar-ph') : el.getAttribute('data-en-ph'));
+    });
+    document.documentElement.lang = (l==='ar') ? 'ar' : 'en';
+    document.body.dir = (l==='ar') ? 'rtl' : 'ltr';
+    $('langBtn').textContent = (l==='ar') ? 'English' : 'العربية';
+    render();
+  }
+
+  /* ---------------- units ---------------- */
+  function switchUnits(){
+    var next = (SYS==='metric') ? 'imperial' : 'metric';
+    document.querySelectorAll('input[data-unit]').forEach(function(el){
+      var v = parseFloat(el.value);
+      if(!isFinite(v)) return;
+      var k = el.getAttribute('data-unit');
+      var canon = (SYS==='metric') ? v : CONV[k].from(v);
+      var shown = (next==='metric') ? canon : CONV[k].to(canon);
+      el.value = shown.toFixed(DP[k]);
+    });
+    SYS = next;
+    render();
+  }
+
+  /* ---------------- dynamic tables ---------------- */
+  var GRADES = [['245','API 5L B (245 MPa)','API 5L B (245 MPa)'],['290','X42 (290 MPa)','X42 (290 MPa)'],['359','X52 (359 MPa)','X52 (359 MPa)'],['413','X60 (413 MPa)','X60 (413 MPa)'],['448','X65 (448 MPa)','X65 (448 MPa)'],['483','X70 (483 MPa)','X70 (483 MPa)'],['551','X80 (551 MPa)','X80 (551 MPa)'],['custom','Custom','مخصص']];
+
+  function mkInput(attrs){
+    var el = document.createElement('input');
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  function addSection(od, wt, grade, smys, len){
+    var tr = document.createElement('tr');
+    var n = $('secBody').children.length + 1;
+    var td0 = document.createElement('td'); td0.textContent = String(n); td0.className='secnum';
+    var td1 = document.createElement('td'); var i1 = mkInput({type:'number',step:'0.1',value:od,'data-unit':'len_mm'}); td1.appendChild(i1);
+    var td2 = document.createElement('td'); var i2 = mkInput({type:'number',step:'0.1',value:wt,'data-unit':'len_mm'}); td2.appendChild(i2);
+    var td3 = document.createElement('td'); var s3 = document.createElement('select');
+      GRADES.forEach(function(g){ var o=document.createElement('option'); o.value=g[0]; o.setAttribute('data-en',g[1]); o.setAttribute('data-ar',g[2]||g[1]); o.textContent=(LANG==='ar')?(g[2]||g[1]):g[1]; if(g[0]===grade) o.selected=true; s3.appendChild(o); });
+      td3.appendChild(s3);
+    var td4 = document.createElement('td'); var i4 = mkInput({type:'number',step:'1',value:smys,'data-unit':'stress'}); td4.appendChild(i4);
+    var td5 = document.createElement('td'); var i5 = mkInput({type:'number',step:'1',value:len,'data-unit':'len_m'}); td5.appendChild(i5);
+    var td6 = document.createElement('td'); td6.className='hoopOut'; td6.textContent='—';
+    var td7 = document.createElement('td'); td7.className='pctOut'; td7.textContent='—';
+    var td8 = document.createElement('td'); var b = document.createElement('button'); b.className='ghost small'; b.textContent='×'; b.title='remove'; td8.appendChild(b);
+    b.onclick = function(){ tr.remove(); render(); };
+    s3.onchange = function(){ if (s3.value!=='custom'){ var mpa=parseFloat(s3.value); i4.value = (SYS==='metric')? mpa.toFixed(0) : (mpa/6.894757).toFixed(2); } render(); };
+    [td0,td1,td2,td3,td4,td5,td6,td7,td8].forEach(function(td){ tr.appendChild(td); });
+    $('secBody').appendChild(tr);
+    render();
+  }
+
+  function addGauge(id, range, cls, cal, exp, pos){
+    var tr = document.createElement('tr');
+    var c=[];
+    var t0=document.createElement('td'); var g0=mkInput({type:'text',value:id||''}); t0.appendChild(g0);
+    var t1=document.createElement('td'); var g1=mkInput({type:'number',step:'1',value:range,'data-unit':'pressure'}); t1.appendChild(g1);
+    var t2=document.createElement('td'); var g2=mkInput({type:'number',step:'0.1',value:cls}); t2.appendChild(g2);
+    var t3=document.createElement('td'); var g3=mkInput({type:'date',value:cal||''}); t3.appendChild(g3);
+    var t4=document.createElement('td'); var g4=mkInput({type:'date',value:exp||''}); t4.appendChild(g4);
+    var t5=document.createElement('td'); t5.className='errOut'; t5.textContent='—';
+    var t6=document.createElement('td'); var g6=mkInput({type:'text',value:pos||''}); t6.appendChild(g6);
+    var t7=document.createElement('td'); var b=document.createElement('button'); b.className='ghost small'; b.textContent='×'; t7.appendChild(b);
+    b.onclick=function(){ tr.remove(); render(); };
+    [t0,t1,t2,t3,t4,t5,t6,t7].forEach(function(td){ tr.appendChild(td); });
+    $('gauBody').appendChild(tr);
+    render();
+  }
+
+  function addLogRow(stage, target){
+    var tr = document.createElement('tr');
+    var cells = [];
+    var a=document.createElement('td'); a.textContent=stage; a.className='stagecell';
+    var b=document.createElement('td'); b.className='targetcell'; put(b, target);
+    cells.push(a,b);
+    for (var i=0;i<7;i++){
+      var td=document.createElement('td'); var inp=mkInput({type:'text',value:''});
+      if (i===2) inp.setAttribute('data-unit','pressure');
+      if (i===3 || i===4) inp.setAttribute('data-unit','temp');
+      td.appendChild(inp); cells.push(td);
+    }
+    cells.forEach(function(td){ tr.appendChild(td); });
+    $('stageBody').appendChild(tr);
+  }
+
+  /* ---------------- compute ---------------- */
+  function render(){
+    $('unitBtn').textContent = (SYS==='metric') ? 'Imperial (psi / in / gal)' : 'Metric (bar / mm / m)';
+    document.querySelectorAll('.u').forEach(function(el){
+      var k = el.getAttribute('data-u');
+      el.textContent = UNITS[SYS][k];
+    });
+
+    var P = readU($('pDesign'));
+    var fsel = $('pFactor').value;
+    var factor = (fsel==='custom') ? parseFloat($('pFactorCustom').value) : parseFloat(fsel);
+    $('customFactorWrap').classList.toggle('hidden', fsel!=='custom');
+    var S = readU($('sDesign')), St = readU($('sTest'));
+    var ratio = (isFinite(S) && isFinite(St) && S>0) ? St/S : NaN;
+
+    var ptFactor = (isFinite(P) && isFinite(factor)) ? P*factor : NaN;
+    var ptTemp = (isFinite(ptFactor) && isFinite(ratio)) ? ptFactor*ratio : NaN;
+    var ptGov = (isFinite(ptFactor) && isFinite(ptTemp)) ? Math.max(ptFactor, ptTemp) : (isFinite(ptFactor)?ptFactor:NaN);
+
+    put($('oPtFactor'), isFinite(ptFactor) ? showP(ptFactor) : '—');
+    put($('oPtTemp'), isFinite(ptTemp) ? showP(ptTemp) : '—');
+    put($('oPtGov'), isFinite(ptGov) ? showP(ptGov) : '—');
+    put($('oRatio'), isFinite(ratio) ? fmt(ratio,3) : '—');
+
+    var note = '';
+    if (isFinite(ratio)) {
+      if (Math.abs(ratio-1) < 0.0005) note = (LANG==='ar') ? 'حرارة الاختبار تساوي حرارة التصميم، فالطريقتين بيدّوا نفس الضغط.' : 'Test temperature equals design temperature, so both methods give the same pressure.';
+      else if (ratio > 1) note = (LANG==='ar') ? 'الاختبار أبرد من التصميم: القيمة المصححة أعلى، وهي الحاكمة.' : 'The test is colder than design: the corrected value is higher, and it governs.';
+      else note = (LANG==='ar') ? 'الاختبار أسخن من التصميم: القيمة المصححة أقل. المواصفة هي اللي تقرر لو الرقم الأقل ده مقبول؛ الأعلى هو المعروض كحاكم عشان مفيش اختبار أقل من المطلوب.' : 'The test is warmer than design: the corrected value is lower. Your specification decides whether that lower figure is acceptable, so the higher value is shown as governing by default.';
+    } else {
+      note = (LANG==='ar') ? 'اكتب الإجهاد المسموح عند حرارة التصميم والاختبار عشان تحسب التصحيح.' : 'Enter the allowable stress at design and test temperature to compute the correction.';
+    }
+    $('oPtNote').textContent = note;
+    $('oPtNote').className = 'note';
+
+    /* sections */
+    var totalVol = 0, worstPct = -1, worstIdx = 0;
+    var rows = $('secBody').children;
+    for (var i=0;i<rows.length;i++){
+      var r = rows[i];
+      var od = readU(r.children[1].querySelector('input'));
+      var wt = readU(r.children[2].querySelector('input'));
+      var smys = readU(r.children[4].querySelector('input'));
+      var len = readU(r.children[5].querySelector('input'));
+      var hoop = (isFinite(od)&&isFinite(wt)&&wt>0&&isFinite(ptGov)) ? ptGov*0.1*od/(2*wt) : NaN;
+      var pct = (isFinite(hoop)&&isFinite(smys)&&smys>0) ? hoop/smys*100 : NaN;
+      var idm = od-2*wt;
+      var vol = (isFinite(idm)&&idm>0&&isFinite(len)) ? Math.PI/4*Math.pow(idm/1000,2)*len : 0;
+      totalVol += vol;
+      put(r.children[6], isFinite(hoop) ? showS(hoop) : '—');
+      put(r.children[7], isFinite(pct) ? fmt(pct,0)+' %' : '—');
+      r.children[7].className = 'pctOut ' + (isFinite(pct) && pct>100 ? 'warn' : (isFinite(pct) && pct>90 ? 'warn' : ''));
+      if (isFinite(pct) && pct>worstPct){ worstPct = pct; worstIdx = i+1; }
+    }
+    put($('oSecGov'), (worstPct>=0) ? ('#'+worstIdx) : '—');
+    put($('oSecPct'), (worstPct>=0) ? fmt(worstPct,0)+' %' : '—');
+    put($('oVol'), showVol(totalVol));
+    var margin = parseFloat($('pMargin').value);
+    put($('oVolM'), showVol(totalVol*(1+(isFinite(margin)?margin:0)/100)));
+
+    /* static head */
+    var hg = readU($('hGauge')), hh = readU($('hHigh')), hl = readU($('hLow')), rho = readU($('rho'));
+    var k = (isFinite(rho)?rho:1000)*9.80665e-5; // bar per metre
+    var pHigh = (isFinite(ptGov)&&isFinite(hg)&&isFinite(hh)) ? ptGov + k*(hg-hh) : NaN;
+    var pLow  = (isFinite(ptGov)&&isFinite(hg)&&isFinite(hl)) ? ptGov + k*(hg-hl) : NaN;
+    put($('oPHigh'), isFinite(pHigh) ? showP(pHigh) : '—');
+    put($('oPLow'), isFinite(pLow) ? showP(pLow) : '—');
+    var lh = $('lblHead');
+    if (lh) lh.textContent = (LANG==='ar') ? (SYS==='metric'?'الضغط لكل متر':'الضغط لكل قدم') : (SYS==='metric'?'Head per metre':'Head per foot');
+    put($('oHeadM'), SYS==='metric' ? fmt(k,3)+' bar/m' : fmt(k*14.5037738*0.3048,3)+' psi/ft');
+    put($('oHeadDelta'), (isFinite(pLow)&&isFinite(ptGov)) ? ('+'+showP(pLow-ptGov)) : '—');
+
+    /* flange and blind */
+    var fr = readU($('fRating')), br = readU($('bRating'));
+    var loc = $('blindLoc').value;
+    var pAtBlind = (loc==='high') ? pHigh : (loc==='low' ? pLow : ptGov);
+    put($('oFlangeP'), isFinite(pLow) ? showP(pLow) : '—');
+    function verdict(rating, actual){
+      if (!isFinite(rating) || !isFinite(actual)) return ['—',''];
+      return (actual <= rating) ? [showP(rating)+' ≥ '+showP(actual)+'  OK','ok'] : [showP(rating)+' < '+showP(actual)+'  FAIL','warn'];
+    }
+    var fv = verdict(fr, pLow); put($('oFlange'), fv[0]); $('oFlange').className = fv[1];
+    var bv = verdict(br, pAtBlind); put($('oBlind'), bv[0]); $('oBlind').className = bv[1];
+
+    /* gauges */
+    var gaugeRows = $('gauBody').children, gaugeOk = 0;
+    for (var g=0; g<gaugeRows.length; g++){
+      var gr = gaugeRows[g];
+      var range = readU(gr.children[1].querySelector('input'));
+      var cls = parseFloat(gr.children[2].querySelector('input').value);
+      var errBar = (isFinite(range)&&isFinite(cls)) ? range*cls/100 : NaN;
+      put(gr.children[5], isFinite(errBar) ? showP(errBar) : '—');
+      if (isFinite(range) && isFinite(ptGov) && ptGov <= range && ptGov >= 0.25*range && ptGov <= 0.75*range) gaugeOk++;
+    }
+
+    /* checks */
+    var out = [];
+    function push(txt, bad){ out.push({t:txt,bad:bad}); }
+    if (!isFinite(P)) push((LANG==='ar'?'أدخل ضغط التصميم.':'Enter the design pressure.'), true);
+    if (worstPct>100) push((LANG==='ar'?'إجهاد الاختبار في الجزء #'+worstIdx+' يتجاوز ١٠٠٪ من SMYS. راجع المعامل والتصميم.':'Section #'+worstIdx+' is at '+fmt(worstPct,0)+'% of SMYS, above yield at test pressure.'), true);
+    else if (worstPct>90) push((LANG==='ar'?'أعلى إجهاد '+fmt(worstPct,0)+'٪ من SMYS، قريب من حد الخضوع. راجعه في الكود والمواصفة.':'Highest section is at '+fmt(worstPct,0)+'% of SMYS, close to yield. Confirm the limit in the code and specification.'), true);
+    else if (worstPct>=0) push((LANG==='ar'?'أعلى إجهاد '+fmt(worstPct,0)+'٪ من SMYS، داخل المدى المعتاد.':'Highest section is at '+fmt(worstPct,0)+'% of SMYS, inside the usual range.'), false);
+    if (isFinite(pHigh) && pHigh <= 0) push((LANG==='ar'?'الضغط عند أعلى نقطة صفر أو أقل: أعلى نقطة فوق عمود المياه اللي الجهاز بيقيسه.':'Pressure at the high point is at or below zero: the high point is above the head the gauge can read.'), true);
+    if (isFinite(fr) && isFinite(pLow) && pLow > fr) push((LANG==='ar'?'ضغط الاختبار عند أقل نقطة أعلى من تصنيف الفلنجة.':'Pressure at the low point exceeds the flange rating you entered.'), true);
+    if (isFinite(br) && isFinite(pAtBlind) && pAtBlind > br) push((LANG==='ar'?'ضغط الاختبار عند الفلنجة العمياء أعلى من تصنيفها.':'Pressure at the test blind exceeds the blind rating you entered.'), true);
+    var testDate = $('fDate').value ? new Date($('fDate').value) : null;
+    for (var q=0; q<gaugeRows.length; q++){
+      var qr = gaugeRows[q];
+      var gid = qr.children[0].querySelector('input').value || ('#'+(q+1));
+      var rng = readU(qr.children[1].querySelector('input'));
+      var exp = qr.children[4].querySelector('input').value;
+      if (isFinite(rng) && isFinite(ptGov)){
+        if (ptGov > rng) push((LANG==='ar'?'الجهاز '+gid+': النطاق أقل من ضغط الاختبار.':'Gauge '+gid+': range is below the test pressure.'), true);
+        else if (ptGov > 0.75*rng) push((LANG==='ar'?'الجهاز '+gid+': القراءة في الربع الأعلى من المقياس.':'Gauge '+gid+': the reading sits in the top quarter of the scale.'), true);
+        else if (ptGov < 0.25*rng) push((LANG==='ar'?'الجهاز '+gid+': النطاق كبير جداً على ضغط الاختبار.':'Gauge '+gid+': range is very large for this test pressure.'), true);
+      }
+      if (exp && testDate && new Date(exp) < testDate) push((LANG==='ar'?'الجهاز '+gid+': المعايرة منتهية قبل تاريخ الاختبار.':'Gauge '+gid+': calibration expires before the test date.'), true);
+    }
+    if (gaugeRows.length && gaugeOk===0) push((LANG==='ar'?'مفيش جهاز نطاقه مناسب لضغط الاختبار.':'No gauge has a range that suits this test pressure.'), true);
+    if (!gaugeRows.length) push((LANG==='ar'?'مفيش أجهزة قياس مسجلة.':'No gauges recorded.'), true);
+    if (isFinite(ratio) && ratio < 1) push((LANG==='ar'?'حرارة الاختبار أعلى من التصميم: الضغط المصحح أقل، والمواصفة تقرر.':'Test temperature is above design: the corrected pressure is lower and the specification decides.'), false);
+
+    var wl = $('warnList'); wl.innerHTML='';
+    out.forEach(function(o){
+      var li = document.createElement('li');
+      li.textContent = o.t;
+      li.className = o.bad ? 'bad' : 'good';
+      wl.appendChild(li);
+    });
+
+    /* nitrogen purge */
+    var nv = readU($('nVol')), o2i = parseFloat($('nO2i').value), o2t = parseFloat($('nO2t').value);
+    var ph = readU($('nPh')), pl = readU($('nPl')), sup = parseFloat($('nSupply').value);
+    var nratio = (isFinite(ph)&&isFinite(pl)) ? (pl+1.013)/(ph+1.013) : NaN;
+    var cyc = (isFinite(o2i)&&isFinite(o2t)&&o2i>0&&o2t>0&&isFinite(nratio)&&nratio>0&&nratio<1) ? Math.ceil(Math.log(o2t/o2i)/Math.log(nratio)) : NaN;
+    put($('oNCycles'), isFinite(cyc) ? cyc : '—');
+    put($('oNRatio'), isFinite(nratio) ? fmt(nratio,3) : '—');
+    put($('oNAfter'), isFinite(cyc) ? fmt(o2i*Math.pow(nratio,cyc),2)+' %' : '—');
+    var ntot = (isFinite(nv)&&isFinite(ph)&&isFinite(cyc)) ? nv*ph*cyc*((isFinite(sup)&&sup>0)?sup:1) : NaN;
+    put($('oNTot'), isFinite(ntot) ? showVol(ntot) : '—');
+
+    /* stages */
+    var st = $('stageBody');
+    st.innerHTML = '';
+    var targets = isFinite(ptGov) ? [0.33,0.66,1] : [];
+    targets.forEach(function(m,i){ addLogRow((LANG==='ar'?'المرحلة ':'Stage ')+(i+1), showP(ptGov*m)); });
+  }
+
+  /* ---------------- wire up ---------------- */
+  $('langBtn').onclick = function(){ setLang(LANG==='en'?'ar':'en'); };
+  $('unitBtn').onclick = function(){ switchUnits(); };
+  $('addSec').onclick = function(){ addSection(SYS==='metric'?'323.9':'12.75', SYS==='metric'?'12.7':'0.5', '359', SYS==='metric'?'359':'52', SYS==='metric'?'1500':'4921'); };
+  $('addGau').onclick = function(){ addGauge('PG-1', SYS==='metric'?'160':'2320', '0.5', '', '', ''); };
+  $('addLog').onclick = function(){ addLogRow('Reading', ''); };
+  $('printBtn').onclick = function(){ window.print(); };
+  document.addEventListener('input', function(e){
+    if (e.target.matches('input,select')) render();
+  });
+  document.addEventListener('change', function(e){
+    if (e.target.matches('input,select')) render();
+  });
+
+  addSection('323.9','12.7','359','359','1500');
+  addGauge('PG-1','160','0.5','2026-06-01','2027-06-01','Gauge, upstream');
+  addGauge('PG-2','160','0.5','2026-06-01','2027-06-01','Gauge, downstream');
+  render();
+})();
+</script>

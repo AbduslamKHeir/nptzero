@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPT Zero | Field calculators for pipeline and process work</title>
+<meta name="description" content="Hydrostatic test pack and nitrogen purge calculator for pipeline and process piping: test pressure, hoop stress, percentage of SMYS, water volume and purge cycles, from the line data you enter.">
+<link rel="canonical" href="https://abduslamkheir.github.io/nptzero/">
+<meta name="author" content="Abdalslam Aboalkheir">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NPT Zero">
+<meta property="og:title" content="NPT Zero | Field calculators for pipeline and process work">
+<meta property="og:description" content="Hydrostatic test pack and nitrogen purge calculator. Every figure is calculated from the line data you enter.">
+<meta property="og:url" content="https://abduslamkheir.github.io/nptzero/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f2233">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBYmRhbHNsYW0gQWJvYWxraGVpciI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iOCIgZmlsbD0iIzBmMjIzMyIvPgogIDxwYXRoIGQ9Ik0xMCA0OCBMMjYgMTYgaDYgTDQ4IDQ4IGgtNyBsLTMuMi03LjQgSDIwLjIgTDE3IDQ4IFogTTIyLjQgMzQuNiBoMTEuMiBMMjggMjEuNiBaIiBmaWxsPSIjYjk4ZjNjIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjUyIiB3aWR0aD0iNDQiIGhlaWdodD0iMyIgZmlsbD0iI2I5OGYzYyIgb3BhY2l0eT0iMC41NSIvPgo8L3N2Zz4=">
+<style>
+:root{
+  --ink:#0d1a26; --ink2:#2b3d4e; --muted:#5d6e7e;
+  --paper:#ffffff; --bg:#f5f7f9; --line:#dde4ea;
+  --navy:#0f2233; --navy2:#16324a; --gold:#b98f3c; --goldsoft:#f1e7d2;
+  --max:1060px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+img{max-width:100%;height:auto}
+a{color:#14618f}
+a:hover{color:#0d4a6e}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;border:1px solid var(--line);z-index:50}
+.skip:focus{left:12px;top:12px}
+
+/* header */
+.site-header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:30px;height:30px;flex:0 0 30px;border-radius:3px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:12px;letter-spacing:.5px}
+.brand-name{font-weight:650;font-size:15px;letter-spacing:.2px}
+.brand-role{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.site-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.site-nav a{color:var(--ink2);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--gold)}
+
+/* hero */
+.hero{background:var(--navy);color:#e9eef3;padding:64px 0 56px;position:relative;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.hero .wrap{position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 14px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 8px;letter-spacing:-.5px;color:#fff}
+.hero .role{font-size:clamp(16px,2.4vw,20px);color:#b9c7d4;margin:0 0 20px;font-weight:500}
+.hero p.lead{max-width:60ch;margin:0 0 26px;color:#d3dde6;font-size:17px}
+.hero-rule{width:64px;height:3px;background:var(--gold);margin:0 0 22px}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border-radius:4px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent}
+.btn-primary{background:var(--gold);color:#20180a}
+.btn-primary:hover{background:#cba049;color:#20180a}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff;color:#fff}
+
+/* sections */
+section.block{padding:56px 0}
+section.block.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.block h2{font-size:clamp(22px,3vw,28px);margin:0 0 10px;letter-spacing:-.2px}
+.block .sub{color:var(--muted);max-width:70ch;margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:22px 22px 20px}
+section.alt .card{background:var(--bg)}
+.card h3{font-size:16px;margin:0 0 8px;letter-spacing:.1px}
+.card p{margin:0;color:var(--ink2);font-size:14.5px}
+.card .num{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+
+/* feature */
+.feature{display:grid;grid-template-columns:1.35fr .65fr;gap:26px;align-items:center;background:var(--navy);color:#e9eef3;border-radius:6px;padding:32px;margin-top:8px}
+.feature h3{color:#fff;font-size:22px;margin:0 0 10px}
+.feature p{color:#c9d5e0;margin:0 0 18px;font-size:15px}
+.feature ul{margin:0 0 22px;padding-left:18px;color:#c9d5e0;font-size:14.5px}
+.feature ul li{margin-bottom:6px}
+.feature .btn{background:var(--gold);color:#20180a}
+.feature-side{border-left:1px solid rgba(255,255,255,.18);padding-left:24px}
+.feature-side .big{font-size:30px;font-weight:700;color:var(--gold);line-height:1.1}
+.feature-side .small{font-size:12.5px;color:#a9b8c6;margin-top:6px}
+
+/* problems */
+.probs{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
+.prob h3{font-size:15.5px;margin:0 0 6px}
+.prob h3 span{color:var(--gold);font-weight:700;margin-right:8px}
+.prob p{margin:0;color:var(--ink2);font-size:14.5px}
+
+/* writing list */
+.wlist{display:grid;gap:16px}
+.witem{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 5px 5px 0;padding:20px 22px}
+.witem:hover{background:#fbfcfd}
+.witem h3{margin:0 0 6px;font-size:17px}
+.witem p{margin:0;color:var(--ink2);font-size:14.5px}
+.witem .meta{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-top:10px;display:block}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px}
+.clink{display:block;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:18px 20px;text-decoration:none;color:inherit}
+.clink:hover{border-color:var(--gold)}
+.clink strong{display:block;font-size:15px;margin-bottom:3px}
+.clink span{font-size:13.5px;color:var(--muted)}
+
+/* article */
+.article{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:38px clamp(20px,4vw,52px);margin:32px 0 0}
+.article h1{font-size:clamp(25px,3.6vw,34px);line-height:1.2;margin:0 0 10px;letter-spacing:-.4px}
+.article .byline{color:var(--muted);font-size:13.5px;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.article h2{font-size:20px;margin:32px 0 10px}
+.article h3{font-size:16.5px;margin:24px 0 8px}
+.article p{margin:0 0 16px;font-size:16.5px;line-height:1.72}
+.article ul,.article ol{margin:0 0 18px;padding-left:22px}
+.article li{margin-bottom:8px;font-size:16px}
+.article blockquote{margin:22px 0;padding:14px 20px;background:var(--bg);border-left:3px solid var(--gold);font-size:17px;color:var(--ink2)}
+.article .callout{background:var(--goldsoft);border:1px solid #e6d6b4;border-radius:5px;padding:16px 20px;margin:24px 0}
+.article .callout p:last-child{margin:0}
+.article code{background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:1px 5px;font-size:14px}
+.article table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:14.5px}
+.article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.article th{background:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+
+/* footer */
+.site-footer{background:var(--navy);color:#b9c7d4;padding:40px 0;font-size:14px;margin-top:0}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.site-footer a{color:#dbe4ec;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.site-footer a:hover{color:#fff}
+.site-footer .fnav{display:flex;gap:16px;flex-wrap:wrap}
+.site-footer .fine{font-size:12.5px;color:#8fa2b3;margin-top:14px;max-width:52ch;line-height:1.55}
+
+@media (max-width:820px){
+  .feature{grid-template-columns:1fr;padding:26px}
+  .feature-side{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding-left:0;padding-top:18px}
+  .probs{grid-template-columns:1fr}
+  .hero{padding:46px 0 40px}
+  section.block{padding:42px 0}
+}
+@media (max-width:560px){
+  .site-nav{gap:12px;font-size:13px}
+  .brand-role{display:none}
+  .article{padding:26px 20px;border-radius:0;border-left:0;border-right:0;margin-left:-20px;margin-right:-20px}
+  .article p,.article li{font-size:16px}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="brand-mark">NZ</span>
+      <span>
+        <span class="brand-name">NPT Zero</span>
+        <span class="brand-role">Field calculators</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="test-pack.html">Test Pack</a>
+      <a href="#what">What it does</a>
+      <a href="#how">How it is built</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Pipeline and process services</p>
+    <h1>The test pack, calculated and recorded</h1>
+    <p class="role">Test pressure, wall stress, water volume and nitrogen purge, from the line data you enter.</p>
+    <div class="hero-rule"></div>
+    <p class="lead">One page for the numbers a pipeline test needs: the test pressure at the factor you choose, the hoop stress it puts on the wall, the percentage of SMYS, the water to order, the pressurisation stages to record, and the nitrogen cycles to reach an oxygen target. Metric and imperial, English and Arabic.</p>
+    <div class="btnrow">
+      <a class="btn btn-primary" href="test-pack.html">Open the test pack</a>
+      <a class="btn btn-ghost" href="#how">How the numbers are produced</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="what">
+  <div class="wrap">
+    <p class="kicker">What it does</p>
+    <h2>Four things a test needs before anyone opens a valve</h2>
+    <p class="sub">Each of these comes out of the same line data, so they cannot drift apart from each other.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>Test pressure and wall stress</h3>
+        <p>Test pressure from the design pressure and the factor you choose, the hoop stress that pressure puts on the wall, and the percentage of SMYS it represents.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>Water volume</h3>
+        <p>Inside diameter from outside diameter and wall thickness, the theoretical volume for the test length, and the volume to order once your fill margin is applied.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Pressurisation record</h3>
+        <p>The stages with their target pressure, time and temperature, on a printable log that can go into the pack with the rest of the paperwork.</p>
+      </div>
+      <div class="card">
+        <span class="num">04</span>
+        <h3>Nitrogen purge</h3>
+        <p>Purge cycles to reach an oxygen target, from the line volume, the cycle pressure and the nitrogen available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="how">
+  <div class="wrap">
+    <p class="kicker">How it is built</p>
+    <h2>Arithmetic on your numbers, and nothing else</h2>
+    <p class="sub">Every figure on the page is a calculation from the values you enter and the factor you select. Nothing is looked up from a database, and nothing is assumed about your line.</p>
+    <div class="probs">
+      <div class="prob">
+        <h3><span>01</span>It does not decide acceptance</h3>
+        <p>The acceptable test pressure, the hold time and the acceptance criteria come from the governing code and the project specification. Where the two disagree, the specification decides.</p>
+      </div>
+      <div class="prob">
+        <h3><span>02</span>It is not a procedure</h3>
+        <p>The page is a calculation aid and a record template. It is not an approved test or purge procedure, and it does not replace the approved plan for the job.</p>
+      </div>
+      <div class="prob">
+        <h3><span>03</span>You can check every number</h3>
+        <p>Each result is shown with the input it came from, so a reviewer can redo the arithmetic by hand and land on the same figure.</p>
+      </div>
+      <div class="prob">
+        <h3><span>04</span>No data leaves the page</h3>
+        <p>The calculation runs in your browser. Line data and project names are not sent anywhere, so a client line can be checked without putting it in someone else's system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <p class="kicker">Contact</p>
+    <h2>Questions about the calculator</h2>
+    <p class="sub">Built by Abdalslam Aboalkheir, pipeline and process services engineer. If a number on the page does not match what your code or specification says, I want to hear about it.</p>
+    <div class="contact-grid">
+      <a class="clink" href="https://cal.com/abdalslam-aboalkheir" rel="noopener">
+        <strong>Book a call</strong>
+        <span>cal.com/abdalslam-aboalkheir</span>
+      </a>
+      <a class="clink" href="https://x.com/abdalslamsite" rel="me noopener">
+        <strong>X</strong>
+        <span>@abdalslamsite</span>
+      </a>
+      <a class="clink" href="https://www.youtube.com/@abdalslam01" rel="me noopener">
+        <strong>YouTube</strong>
+        <span>@abdalslam01</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>NPT Zero</strong>
+      <div class="fine">Field calculators for pipeline and process work, built by Abdalslam Aboalkheir. Every figure on this site is calculated from the values you enter. The governing code and the project specification decide what is acceptable on any job.</div>
+    </div>
+    <nav class="fnav" aria-label="Footer">
+      <a href="test-pack.html">Test Pack</a>
+      <a href="#what">What it does</a>
+      <a href="#how">How it is built</a>
+      <a href="https://cal.com/abdalslam-aboalkheir" rel="noopener">Book a call</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
